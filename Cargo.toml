@@ -1,0 +1,25 @@
+[package]
+name = "nx-panel-api"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Typed async Rust client for the NX panel API (reqwest + serde)"
+license = "MIT"
+repository = "https://github.com/AmirKenzo/nx-panel-api-rs"
+readme = "README.md"
+keywords = ["nx", "vpn", "panel", "api", "client"]
+categories = ["api-bindings", "asynchronous"]
+
+[lib]
+name = "nx_panel_api"
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "gzip", "deflate", "socks"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
